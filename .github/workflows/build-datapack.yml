@@ -1,0 +1,30 @@
+name: Build datapack
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [tools/**, tests/**, .github/workflows/build-datapack.yml]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run tests
+        run: python -m unittest discover -s tests
+      - name: Download Minecraft 1.21.1 client jar
+        run: |
+          manifest=$(curl -fsSL https://piston-meta.mojang.com/mc/game/version_manifest_v2.json)
+          version_url=$(echo "$manifest" | jq -r '.versions[] | select(.id=="1.21.1") | .url')
+          jar_url=$(curl -fsSL "$version_url" | jq -r '.downloads.client.url')
+          curl -fsSL "$jar_url" -o client.jar
+      - name: Build datapack
+        run: python3 tools/build_datapack.py client.jar --output fortune-looting-expanded.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fortune-looting-expanded
+          path: fortune-looting-expanded.zip
