@@ -1,0 +1,23 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="fortunablehov"
+version="1.0.0"
+displayName="Fortunable + Better HOV"
+description="Elige que bloques reciben Fortuna y haz que Heroe de la Aldea aumente lo que recibes al comerciar."
+
+[[dependencies.fortunablehov]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.fortunablehov]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.22)"
+ordering="NONE"
+side="BOTH"
